@@ -34,6 +34,7 @@ export default function ProductCard({ product, onAdd }: ProductCardProps) {
 
 const styles = StyleSheet.create({
   card: {
+    width: '48%', // two cards per row in the FlatList grid
     backgroundColor: Colors.card,
     borderRadius: 14,
     borderWidth: 1,
@@ -43,7 +44,7 @@ const styles = StyleSheet.create({
   },
   image: {
     width: '100%',
-    aspectRatio: 1.4,
+    aspectRatio: 1.2,
     borderRadius: 10,
     backgroundColor: Colors.cream,
   },
@@ -75,7 +76,7 @@ const styles = StyleSheet.create({
     borderColor: Colors.navy,
     borderRadius: 8,
     paddingVertical: 6,
-    paddingHorizontal: Spacing.three,
+    paddingHorizontal: 12,
   },
   addButtonPressed: {
     backgroundColor: Colors.cream,

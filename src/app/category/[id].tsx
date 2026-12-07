@@ -1,5 +1,6 @@
 import { Stack, useLocalSearchParams } from 'expo-router';
-import { Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Alert, FlatList, StyleSheet, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 import ProductCard from '@/components/ProductCard';
 import { Colors, Spacing } from '@/constants/theme';
@@ -21,31 +22,53 @@ export default function CategoryScreen() {
     Alert.alert('Cart coming soon', `${product.name} will be added once the cart is ready.`);
   };
 
+  // Case 1: the id does not belong to any category.
   if (!category) {
     return (
-      <View style={styles.screen}>
+      <SafeAreaView style={styles.screen} edges={['bottom']}>
         <Stack.Screen options={{ title: 'Category' }} />
-        <View style={styles.messageCard}>
+        <View style={styles.notFoundCard}>
           <Text style={styles.notFoundTitle}>Category not found</Text>
           <Text style={styles.body}>
             There is no category with ID "{id}". Go back to Home and pick one from the list.
           </Text>
         </View>
-      </View>
+      </SafeAreaView>
     );
   }
 
+  // Case 2: a real category. If it has no products, FlatList shows
+  // ListEmptyComponent instead of rows.
   return (
-    <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
+    <SafeAreaView style={styles.screen} edges={['bottom']}>
       <Stack.Screen options={{ title: category.name }} />
 
-      <Text style={styles.title}>{category.name}</Text>
-      <Text style={styles.meta}>{categoryProducts.length} items</Text>
-
-      {categoryProducts.map((product) => (
-        <ProductCard key={product.id} product={product} onAdd={handleAdd} />
-      ))}
-    </ScrollView>
+      <FlatList
+        data={categoryProducts}
+        renderItem={({ item }) => <ProductCard product={item} onAdd={handleAdd} />}
+        keyExtractor={(item) => item.id}
+        numColumns={2}
+        columnWrapperStyle={styles.row}
+        contentContainerStyle={styles.listContent}
+        ListHeaderComponent={
+          <View style={styles.header}>
+            <Text style={styles.title}>{category.name}</Text>
+            <Text style={styles.count}>
+              {categoryProducts.length} {categoryProducts.length === 1 ? 'item' : 'items'}
+            </Text>
+          </View>
+        }
+        ListEmptyComponent={
+          <View style={styles.emptyCard}>
+            <Text style={styles.emptyTitle}>Nothing here yet</Text>
+            <Text style={styles.body}>
+              {category.name} is a real category, but no products have been stocked in it so far.
+              Check back soon.
+            </Text>
+          </View>
+        }
+      />
+    </SafeAreaView>
   );
 }
 
@@ -54,38 +77,57 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: Colors.cream,
   },
-  content: {
+  listContent: {
+    flexGrow: 1,
     padding: Spacing.three,
-    paddingBottom: Spacing.five,
   },
-  messageCard: {
-    backgroundColor: Colors.card,
-    borderRadius: 14,
-    borderWidth: 1,
-    borderColor: Colors.border,
-    padding: Spacing.four,
-    margin: Spacing.three,
+  row: {
+    justifyContent: 'space-between',
+  },
+  header: {
+    marginBottom: Spacing.three,
   },
   title: {
     fontSize: 24,
     fontWeight: '700',
     color: Colors.text,
   },
-  meta: {
+  count: {
     fontSize: 13,
     color: Colors.textMuted,
     marginTop: Spacing.one,
-    marginBottom: Spacing.three,
+  },
+  emptyCard: {
+    alignItems: 'center',
+    backgroundColor: Colors.card,
+    borderRadius: 14,
+    borderWidth: 1,
+    borderStyle: 'dashed',
+    borderColor: Colors.border,
+    padding: Spacing.four,
+  },
+  emptyTitle: {
+    fontSize: 18,
+    fontWeight: '700',
+    color: Colors.navy,
+  },
+  notFoundCard: {
+    backgroundColor: Colors.card,
+    borderRadius: 14,
+    borderWidth: 1,
+    borderColor: Colors.danger,
+    padding: Spacing.four,
+    margin: Spacing.three,
+  },
+  notFoundTitle: {
+    fontSize: 22,
+    fontWeight: '700',
+    color: Colors.danger,
   },
   body: {
     fontSize: 15,
     lineHeight: 21,
     color: Colors.textMuted,
     marginTop: Spacing.two,
-  },
-  notFoundTitle: {
-    fontSize: 22,
-    fontWeight: '700',
-    color: Colors.danger,
   },
 });
