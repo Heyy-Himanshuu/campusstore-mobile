@@ -1,8 +1,10 @@
 import { Stack, useLocalSearchParams } from 'expo-router';
-import { StyleSheet, Text, View } from 'react-native';
+import { Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
 
+import ProductCard from '@/components/ProductCard';
 import { Colors, Spacing } from '@/constants/theme';
 import { categories } from '@/data/categories';
+import { Product, products } from '@/data/products';
 
 export default function CategoryScreen() {
   // The [id] part of the URL arrives here, e.g. /category/2 gives id "2".
@@ -11,25 +13,39 @@ export default function CategoryScreen() {
   // find returns the one matching category, or undefined for an unknown id.
   const category = categories.find((item) => item.id === id);
 
-  return (
-    <View style={styles.screen}>
-      <Stack.Screen options={{ title: category?.name ?? 'Category' }} />
+  // filter returns every product that belongs to this category.
+  const categoryProducts = products.filter((product) => product.categoryId === id);
 
-      {category ? (
-        <View style={styles.card}>
-          <Text style={styles.title}>{category.name}</Text>
-          <Text style={styles.meta}>Category ID: {category.id}</Text>
-          <Text style={styles.body}>Products for {category.name} are coming next.</Text>
-        </View>
-      ) : (
-        <View style={styles.card}>
+  // No cart in this project: ADD only confirms which product was pressed.
+  const handleAdd = (product: Product) => {
+    Alert.alert('Cart coming soon', `${product.name} will be added once the cart is ready.`);
+  };
+
+  if (!category) {
+    return (
+      <View style={styles.screen}>
+        <Stack.Screen options={{ title: 'Category' }} />
+        <View style={styles.messageCard}>
           <Text style={styles.notFoundTitle}>Category not found</Text>
           <Text style={styles.body}>
             There is no category with ID "{id}". Go back to Home and pick one from the list.
           </Text>
         </View>
-      )}
-    </View>
+      </View>
+    );
+  }
+
+  return (
+    <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
+      <Stack.Screen options={{ title: category.name }} />
+
+      <Text style={styles.title}>{category.name}</Text>
+      <Text style={styles.meta}>{categoryProducts.length} items</Text>
+
+      {categoryProducts.map((product) => (
+        <ProductCard key={product.id} product={product} onAdd={handleAdd} />
+      ))}
+    </ScrollView>
   );
 }
 
@@ -37,14 +53,18 @@ const styles = StyleSheet.create({
   screen: {
     flex: 1,
     backgroundColor: Colors.cream,
-    padding: Spacing.three,
   },
-  card: {
+  content: {
+    padding: Spacing.three,
+    paddingBottom: Spacing.five,
+  },
+  messageCard: {
     backgroundColor: Colors.card,
     borderRadius: 14,
     borderWidth: 1,
     borderColor: Colors.border,
     padding: Spacing.four,
+    margin: Spacing.three,
   },
   title: {
     fontSize: 24,
@@ -55,6 +75,7 @@ const styles = StyleSheet.create({
     fontSize: 13,
     color: Colors.textMuted,
     marginTop: Spacing.one,
+    marginBottom: Spacing.three,
   },
   body: {
     fontSize: 15,

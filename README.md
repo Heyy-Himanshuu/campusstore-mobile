@@ -45,3 +45,13 @@ Scan the QR code with Expo Go, or press `a` for an Android emulator, `i` for an 
 | Category | Unknown ID |
 | --- | --- |
 | ![Category](docs/screenshots/a3-category.png) | ![Not found](docs/screenshots/a3-not-found.png) |
+
+## Assignment 4: Product data and reusable cards
+
+- `src/data/products.ts` exports the `Product` type and 12 campus products. Each product's `categoryId` points to a real `Category.id`.
+- `src/components/ProductCard.tsx` takes `product: Product` and `onAdd: (product: Product) => void`. It shows the image, name (max two lines), pack size, price with ₹ and an ADD button.
+- The category screen uses `products.filter((product) => product.categoryId === id)` and renders the result with `ScrollView` + `map`.
+- ADD shows an alert naming that product and saying the cart is coming soon. There is no cart state.
+- Unknown category IDs still show "Category not found".
+
+![Products](docs/screenshots/a4-products.png)
