@@ -20,3 +20,15 @@ Scan the QR code with Expo Go, or press `a` for an Android emulator, `i` for an 
 - All styles come from `StyleSheet.create`, and all text is inside `Text`.
 
 ![Home](docs/screenshots/a1-home.png)
+
+## Assignment 2: Interactive home and data-driven categories
+
+- The search box is controlled by `searchQuery` state (`value` + `onChangeText`).
+- A Clear button shows only while the box has text.
+- "Searching for: ..." shows only when the trimmed text is not empty. Nothing is filtered yet.
+- `src/data/categories.ts` exports the `Category` type and six campus categories.
+- `src/components/CategoryCard.tsx` takes `category` and an `onPress` callback and shows the image and name inside a `Pressable`.
+- Home renders the cards with `categories.map` (key = `category.id`) in a two-column grid using `flexWrap`.
+- Tapping a card shows an `Alert` with that category's name.
+
+![Home with categories](docs/screenshots/a2-home-grid.png)
