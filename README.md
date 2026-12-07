@@ -32,3 +32,16 @@ Scan the QR code with Expo Go, or press `a` for an Android emulator, `i` for an 
 - Tapping a card shows an `Alert` with that category's name.
 
 ![Home with categories](docs/screenshots/a2-home-grid.png)
+
+## Assignment 3: Category navigation
+
+- `src/app/_layout.tsx` is a root `Stack`; `src/app/(tabs)/_layout.tsx` holds the Home and Explore tabs.
+- One dynamic screen, `src/app/category/[id].tsx`, serves every category.
+- Home calls `router.push({ pathname: '/category/[id]', params: { id: category.id } })` when a card is pressed.
+- The screen reads `id` with `useLocalSearchParams<{ id: string }>()` and looks it up with `categories.find`.
+- The header title is `category?.name ?? 'Category'`.
+- An unknown ID such as `/category/999` shows "Category not found" instead of crashing. Back returns to Home.
+
+| Category | Unknown ID |
+| --- | --- |
+| ![Category](docs/screenshots/a3-category.png) | ![Not found](docs/screenshots/a3-not-found.png) |
