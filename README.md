@@ -1,4 +1,8 @@
-# CampusStore
+# React Native Course Assignments
+
+This repository holds all my assignments for the React Native course. They are milestones of one app, CampusStore, which lives at the root of this repository.
+
+## CampusStore
 
 A campus-essentials browsing app built with Expo, React Native and TypeScript for the React Native course. Students can browse stationery, snacks, study gear, bottles and room essentials. It is a browsing interface only: there is no cart, login, backend or storage.
 
